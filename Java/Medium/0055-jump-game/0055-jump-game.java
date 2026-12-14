@@ -1,19 +1,18 @@
 class Solution {
     public boolean canJump(int[] nums) {
-        
         if(nums.length < 2) return true;
-        int maxIdx = 0;
+        int MaxIdx = 0;
 
         for(int i=0; i<nums.length; i++)
         {
-            if(i > maxIdx) return false;
-            maxIdx = Math.max(maxIdx,(i + nums[i]));
+            if(i > MaxIdx) return false;
+
+            MaxIdx = Math.max(MaxIdx,(i + nums[i]));
+
         }
 
-        if(maxIdx >= nums.length-1)
-        {
-            return true;
-        }
+        if(MaxIdx >= nums.length - 1) return true;
+
         return false;
     }
 }
